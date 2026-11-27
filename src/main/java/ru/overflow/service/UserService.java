@@ -23,7 +23,6 @@ public class UserService {
             throw new Exception("Пользователь с таким логином уже существует");
         }
 
-        // 3. Создание и сохранение пользователя
         User user = new User();
         user.setFullName(dto.getFullName());
         user.setCompany(dto.getCompany());

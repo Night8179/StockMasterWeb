@@ -13,6 +13,7 @@ public class RegistrationDto {
     @NotBlank(message = "Название организации обязательно")
     private String company;
 
+
     @NotBlank(message = "Логин обязателен")
     @Size(min = 3, message = "Логин должен содержать минимум 3 символа")
     private String username;

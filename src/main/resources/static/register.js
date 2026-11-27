@@ -15,6 +15,7 @@ function validatePasswords() {
     }
 }
 
+
 // Проверка при вводе пароля
 password.addEventListener('input', () => {
     validatePasswords();

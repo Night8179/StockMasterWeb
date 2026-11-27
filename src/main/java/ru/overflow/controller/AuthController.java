@@ -32,7 +32,6 @@ public class AuthController {
             BindingResult bindingResult,
             Model model
     ) {
-        // 1. Проверка валидации аннотаций (@NotBlank, @Size)
         if (bindingResult.hasErrors()) {
             return "register"; // Возвращаем форму с ошибками
         }
