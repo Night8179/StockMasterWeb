@@ -142,3 +142,24 @@ h2 {
         font-size: 22px;
     }
 }
+
+/* Ссылка на вход */
+
+.register-link {
+    text-align: center;
+    margin-top: 22px;
+    font-size: 13px;
+    color: #475569;
+}
+
+.register-link a {
+    color: #17365D;
+    font-weight: 600;
+    text-decoration: none;
+    margin-left: 4px;
+}
+
+.register-link a:hover {
+    color: #1d4ed8;
+    text-decoration: underline;
+}
