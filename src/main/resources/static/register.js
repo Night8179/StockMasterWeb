@@ -1,12 +1,8 @@
-
-const registerForm = document.getElementById('registerForm');
-
 const password = document.getElementById('password');
 const confirmPassword = document.getElementById('confirmPassword');
+const registerForm = document.getElementById('registerForm');
 
-const errorMessage = document.getElementById('errorMessage');
-
-// Проверка совпадения паролей
+// Проверка совпадения паролей (чтобы не гонять запрос на сервер зря)
 function validatePasswords() {
     if (confirmPassword.value !== password.value) {
         confirmPassword.setCustomValidity('Пароли не совпадают');
@@ -15,35 +11,17 @@ function validatePasswords() {
     }
 }
 
+password?.addEventListener('input', validatePasswords);
+confirmPassword?.addEventListener('input', validatePasswords);
 
-// Проверка при вводе пароля
-password.addEventListener('input', () => {
+// При отправке проверяем HTML5-валидацию, но НЕ ОТМЕНЯЕМ отправку, если всё ок
+registerForm?.addEventListener('submit', function (event) {
     validatePasswords();
-});
-
-confirmPassword.addEventListener('input', () => {
-    validatePasswords();
-});
-
-// Отправка формы
-registerForm.addEventListener('submit', function(event) {
-
-    event.preventDefault();
-
-    validatePasswords();
-
-    // Сброс предыдущих ошибок
-    registerForm.classList.add('was-validated');
-
-    // Проверка заполнения полей
+    
     if (!registerForm.checkValidity()) {
-        errorMessage.classList.remove('d-none');
-        return;
+        event.preventDefault(); // Блокируем отправку только если есть ошибки (пустые поля, короткий пароль)
+        event.stopPropagation();
     }
-
-    // Все проверки пройдены
-    errorMessage.classList.add('d-none');
-
-    alert('Форма заполнена корректно!');
-
+    
+    registerForm.classList.add('was-validated');
 });

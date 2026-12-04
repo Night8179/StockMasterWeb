@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru" xmlns:th="http://www.thymeleaf.org">
 <head>
@@ -8,8 +7,7 @@
     <title>Регистрация | StockMaster Web</title>
 
     <!-- Bootstrap 5 -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <!-- CSS -->
     <link rel="stylesheet" th:href="@{/register.css}">
@@ -18,7 +16,6 @@
 <body>
 
 <div class="container-fluid register-container">
-
     <div class="register-card">
 
         <!-- Логотип -->
@@ -32,101 +29,71 @@
         <!-- Заголовок -->
         <div class="text-center mb-4">
             <h2>Создание аккаунта</h2>
-            <p class="subtitle">
-                Зарегистрируйтесь для работы с системой складского учёта
-            </p>
+            <p class="subtitle">Зарегистрируйтесь для работы с системой складского учёта</p>
         </div>
 
-        <!-- Форма регистрации -->
-        <form id="registerForm" novalidate>
+        <!-- Форма регистрации (СВЯЗАНА С JAVA) -->
+        <form id="registerForm" th:action="@{/register}" th:object="${registrationDto}" method="post" novalidate>
 
             <!-- ФИО -->
             <div class="mb-3">
                 <label for="fullName" class="form-label">ФИО</label>
-                <input type="text"
-                       class="form-control"
-                       id="fullName"
-                       name="fullName"
-                       placeholder="Введите ваше ФИО"
-                       required>
-                <div class="invalid-feedback">
-                    Введите ФИО.
-                </div>
+                <input type="text" class="form-control" 
+                       th:field="*{fullName}" 
+                       th:classappend="${#fields.hasErrors('fullName')} ? 'is-invalid'"
+                       placeholder="Введите ваше ФИО">
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}"></div>
             </div>
 
             <!-- Организация -->
             <div class="mb-3">
-                <label for="company" class="form-label">
-                    Название организации
-                </label>
-                <input type="text"
-                       class="form-control"
-                       id="company"
-                       name="company"
-                       placeholder="Введите название организации"
-                       required>
-                <div class="invalid-feedback">
-                    Введите название организации.
-                </div>
+                <label for="company" class="form-label">Название организации</label>
+                <input type="text" class="form-control" 
+                       th:field="*{company}" 
+                       th:classappend="${#fields.hasErrors('company')} ? 'is-invalid'"
+                       placeholder="Введите название организации">
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('company')}" th:errors="*{company}"></div>
             </div>
 
             <!-- Логин -->
             <div class="mb-3">
                 <label for="username" class="form-label">Логин</label>
-                <input type="text"
-                       class="form-control"
-                       id="username"
-                       name="username"
-                       placeholder="Придумайте логин"
-                       required
-                       minlength="3">
-                <div class="invalid-feedback">
-                    Логин должен содержать минимум 3 символа.
-                </div>
+                <input type="text" class="form-control" 
+                       th:field="*{username}" 
+                       th:classappend="${#fields.hasErrors('username')} ? 'is-invalid'"
+                       placeholder="Придумайте логин">
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></div>
             </div>
 
             <!-- Пароль -->
             <div class="mb-3">
                 <label for="password" class="form-label">Пароль</label>
-                <input type="password"
-                       class="form-control"
-                       id="password"
-                       name="password"
-                       placeholder="Введите пароль"
-                       required
-                       minlength="8">
-                <div class="invalid-feedback">
-                    Пароль должен содержать минимум 8 символов.
-                </div>
+                <input type="password" class="form-control" 
+                       th:field="*{password}" 
+                       th:classappend="${#fields.hasErrors('password')} ? 'is-invalid'"
+                       placeholder="Введите пароль">
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
             </div>
 
             <!-- Подтверждение пароля -->
             <div class="mb-4">
-                <label for="confirmPassword" class="form-label">
-                    Подтверждение пароля
-                </label>
-                <input type="password"
-                       class="form-control"
-                       id="confirmPassword"
-                       name="confirmPassword"
-                       placeholder="Повторите пароль"
-                       required>
-                <div class="invalid-feedback">
-                    Пароли не совпадают.
-                </div>
+                <label for="confirmPassword" class="form-label">Подтверждение пароля</label>
+                <input type="password" class="form-control" 
+                       th:field="*{confirmPassword}" 
+                       th:classappend="${#fields.hasErrors('confirmPassword')} ? 'is-invalid'"
+                       placeholder="Повторите пароль">
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}"></div>
             </div>
 
-            <!-- Сообщение об ошибке -->
-            <div id="errorMessage" class="alert alert-danger d-none">
-                Проверьте правильность заполнения формы.
-            </div>
+            <!-- Сообщение об ошибке от сервера (например, "Логин занят") -->
+            <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
 
             <!-- Кнопка -->
             <button type="submit" class="btn register-button w-100">
                 Зарегистрироваться
             </button>
-
         </form>
+
         <!-- Ссылка на вход -->
         <div class="register-link">
             Уже есть аккаунт?
@@ -139,7 +106,6 @@
         </div>
 
     </div>
-
 </div>
 
 <!-- Bootstrap JS -->
@@ -150,4 +116,3 @@
 
 </body>
 </html>
-```
