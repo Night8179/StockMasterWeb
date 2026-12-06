@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет | StockMaster Web</title>
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Твой CSS -->
+    <link rel="stylesheet" th:href="@{/profile.css}">
+</head>
+<body>
+
+<!-- Шапка -->
+<nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" th:href="@{/}">
+            <img th:src="@{/StockMaster_Web_logo.png}" alt="Logo" width="40" height="40">
+            StockMaster Web
+        </a>
+        <div class="d-flex align-items-center gap-3">
+            <a th:href="@{/}" class="btn btn-outline-light btn-sm">На главную</a>
+            <a th:href="@{/logout}" class="btn btn-danger btn-sm">Выйти</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-7">
+            
+            <!-- Карточка с информацией (ИЗ БАЗЫ ДАННЫХ) -->
+            <div class="card custom-card mb-4">
+                <div class="card-body p-4">
+                    <h4 class="mb-4 card-title-custom">Информация об аккаунте</h4>
+                    <div class="row mb-2">
+                        <div class="col-sm-4 text-muted fw-bold">ID пользователя:</div>
+                        <div class="col-sm-8" th:text="${user.id}">1</div>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col-sm-4 text-muted fw-bold">Дата регистрации:</div>
+                        <div class="col-sm-8" th:text="${#temporals.format(user.createdAt, 'dd.MM.yyyy HH:mm')}">01.12.2026 15:30</div>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col-sm-4 text-muted fw-bold">Логин:</div>
+                        <div class="col-sm-8" th:text="${user.username}">admin_overflow</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Карточка редактирования (ФОРМА) -->
+            <div class="card custom-card">
+                <div class="card-body p-4">
+                    <h4 class="mb-4 card-title-custom">Редактировать данные</h4>
+
+                    <!-- Ошибки от JS (например, пароли не совпали) -->
+                    <div id="clientErrorMsg" class="alert alert-danger d-none"></div>
+
+                    <!-- Сообщения от Spring (успех/ошибка сервера) -->
+                    <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+                    <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+
+                    <form id="profileForm" th:action="@{/profile}" th:object="${profileDto}" method="post" novalidate>
+
+                        <h6 class="text-muted mb-3">Личные данные</h6>
+                        
+                        <!-- ФИО -->
+                        <div class="mb-3">
+                            <label for="fullName" class="form-label">ФИО</label>
+                            <input type="text" class="form-control" 
+                                   th:field="*{fullName}" 
+                                   th:classappend="${#fields.hasErrors('fullName')} ? 'is-invalid'">
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}"></div>
+                        </div>
+
+                        <!-- Организация -->
+                        <div class="mb-4">
+                            <label for="company" class="form-label">Название организации</label>
+                            <input type="text" class="form-control" 
+                                   th:field="*{company}" 
+                                   th:classappend="${#fields.hasErrors('company')} ? 'is-invalid'">
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('company')}" th:errors="*{company}"></div>
+                        </div>
+
+                        <hr class="my-4">
+                        
+                        <h6 class="text-muted mb-3">Смена пароля <small>(оставьте пустым, если не меняете)</small></h6>
+
+                        <!-- Новый пароль -->
+                        <div class="mb-3">
+                            <label for="newPassword" class="form-label">Новый пароль</label>
+                            <input type="password" class="form-control" 
+                                   id="newPassword"
+                                   th:field="*{newPassword}" 
+                                   placeholder="Минимум 8 символов">
+                        </div>
+
+                        <!-- Подтверждение -->
+                        <div class="mb-4">
+                            <label for="confirmNewPassword" class="form-label">Подтверждение пароля</label>
+                            <input type="password" class="form-control" 
+                                   id="confirmNewPassword"
+                                   th:field="*{confirmNewPassword}" 
+                                   placeholder="Повторите пароль">
+                        </div>
+
+                        <button type="submit" class="btn btn-save w-100">
+                            Сохранить изменения
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script th:src="@{/profile.js}"></script>
+</body>
+</html>

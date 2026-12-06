@@ -1,0 +1,31 @@
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #f1f5f9;
+}
+
+/* Кастомный цвет навбара */
+.navbar-custom {
+    background-color: #17365D;
+}
+
+/* Стили для приветственного баннера */
+.welcome-card {
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 10px 40px rgba(15, 23, 42, 0.08);
+    border: none;
+}
+
+.welcome-title {
+    color: #17365D;
+}
+
+/* Плавное появление контента при загрузке */
+.fade-in {
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
