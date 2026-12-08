@@ -1,0 +1,84 @@
+/* Общие стили */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #f1f5f9;
+}
+
+.navbar-custom {
+    background-color: #17365D;
+}
+
+/* Карточка формы */
+.form-card {
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 10px 40px rgba(15, 23, 42, 0.08);
+    border: none;
+}
+
+.form-title {
+    color: #17365D;
+    font-weight: 700;
+}
+
+/* Поля ввода */
+.form-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.form-control {
+    height: 46px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+    padding: 10px 13px;
+}
+
+textarea.form-control {
+    height: auto;
+    min-height: 80px;
+}
+
+.form-control:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.form-control::placeholder {
+    color: #94a3b8;
+}
+
+/* Кнопки */
+.btn-save {
+    height: 48px;
+    background: #17365D;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.btn-save:hover {
+    background: #1d4ed8;
+    color: #ffffff;
+}
+
+.btn-sell {
+    height: 48px;
+    background: #198754; /* Зеленый для успешной продажи */
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.btn-sell:hover {
+    background: #157347;
+    color: #ffffff;
+}

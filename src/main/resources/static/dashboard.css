@@ -1,0 +1,63 @@
+/* Общие стили */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #f1f5f9;
+}
+
+/* Шапка */
+.navbar-custom {
+    background-color: #17365D;
+}
+
+/* Карточки дашборда */
+.dashboard-card {
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.05);
+    border: none;
+    margin-bottom: 24px;
+    background-color: #ffffff;
+}
+
+.dashboard-title {
+    color: #17365D;
+    font-weight: 700;
+}
+
+/* Таблица */
+.table-custom {
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.table-custom th {
+    background-color: #f8fafc;
+    color: #475569;
+    font-weight: 600;
+    border-bottom: 2px solid #e2e8f0;
+    padding: 12px;
+}
+
+.table-custom td {
+    vertical-align: middle;
+    padding: 12px;
+}
+
+/* Кнопки в таблице */
+.action-btn {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+    border-radius: 6px;
+}
+
+/* Кастомная кнопка "Добавить" */
+.btn-add {
+    background-color: #17365D;
+    color: white;
+    border: none;
+    font-weight: 600;
+}
+
+.btn-add:hover {
+    background-color: #1d4ed8;
+    color: white;
+}
