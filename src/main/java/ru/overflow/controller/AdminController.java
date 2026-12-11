@@ -26,16 +26,14 @@ public class AdminController {
     private final ProductRepository productRepository;
     private final SaleRepository saleRepository;
 
-    /** Проверка: в сессии именно администратор */
     private boolean isAdmin(HttpSession session) {
         User u = (User) session.getAttribute("currentUser");
         return u != null && u.isAdmin();
     }
 
-    /** SCR-01: Дашборд */
     @GetMapping("/dashboard")
     public String dashboard(HttpSession session, Model model) {
-        if (!isAdmin(session)) return "redirect:/login?error=Доступ запрещен";
+        if (!isAdmin(session)) return "redirect:/login?error=access_denied"; // ИСПРАВЛЕНО
 
         List<User> users = userService.getAllUsers();
         List<Product> products = productRepository.findAll();
@@ -53,53 +51,51 @@ public class AdminController {
         return "admin/dashboard";
     }
 
-    /** SCR-10: Пользователи — список */
     @GetMapping("/users")
     public String listUsers(HttpSession session, Model model) {
-        if (!isAdmin(session)) return "redirect:/login";
+        if (!isAdmin(session)) return "redirect:/login?error=access_denied";
         model.addAttribute("users", userService.getAllUsers());
+        model.addAttribute("admin", session.getAttribute("currentUser"));
         return "admin/users";
     }
 
-    /** SCR-11: Пользователь — карточка */
     @GetMapping("/users/{id}")
     public String userCard(@PathVariable Long id, HttpSession session, Model model) {
-        if (!isAdmin(session)) return "redirect:/login";
+        if (!isAdmin(session)) return "redirect:/login?error=access_denied";
         User user = userService.getUserById(id);
-        if (user == null) return "redirect:/admin/users?error=Пользователь не найден";
+        if (user == null) return "redirect:/admin/users?error=user_not_found"; // ИСПРАВЛЕНО
         model.addAttribute("user", user);
+        model.addAttribute("admin", session.getAttribute("currentUser"));
         return "admin/user-card";
     }
 
-    /** SCR-12: Удаление пользователя */
     @PostMapping("/users/{id}/delete")
     public String deleteUser(@PathVariable Long id, HttpSession session) {
-        if (!isAdmin(session)) return "redirect:/login";
+        if (!isAdmin(session)) return "redirect:/login?error=access_denied";
         userService.deleteUser(id);
-        return "redirect:/admin/users?success=Пользователь удален";
+        return "redirect:/admin/users?success=user_deleted"; // ИСПРАВЛЕНО
     }
 
-    /** SCR-14: Товары — список всех товаров */
     @GetMapping("/products")
     public String listAllProducts(HttpSession session, Model model) {
-        if (!isAdmin(session)) return "redirect:/login";
+        if (!isAdmin(session)) return "redirect:/login?error=access_denied";
         model.addAttribute("products", productService.listAllProducts());
+        model.addAttribute("admin", session.getAttribute("currentUser"));
         return "admin/products";
     }
 
-    /** SCR-16: Удаление товара админом */
     @PostMapping("/products/{id}/delete")
     public String deleteProduct(@PathVariable Long id, HttpSession session) {
-        if (!isAdmin(session)) return "redirect:/login";
+        if (!isAdmin(session)) return "redirect:/login?error=access_denied";
         productService.deleteProductById(id);
-        return "redirect:/admin/products?success=Товар удален";
+        return "redirect:/admin/products?success=product_deleted"; // ИСПРАВЛЕНО
     }
 
-    /** SCR-20 / SCR-22: Все продажи */
     @GetMapping("/sales")
     public String listAllSales(HttpSession session, Model model) {
-        if (!isAdmin(session)) return "redirect:/login";
+        if (!isAdmin(session)) return "redirect:/login?error=access_denied";
         model.addAttribute("sales", productService.listAllSales());
+        model.addAttribute("admin", session.getAttribute("currentUser"));
         return "admin/sales";
     }
 }
