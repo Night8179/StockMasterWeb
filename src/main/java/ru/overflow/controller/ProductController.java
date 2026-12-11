@@ -28,19 +28,21 @@ public class ProductController {
                        @RequestParam(defaultValue = "desc") String dir,
                        HttpSession s, Model m) {
         User u = me(s);
-        if (u == null) return "redirect:/login?error=auth_required"; // ИСПРАВЛЕНО
+        if (u == null) return "redirect:/login?error=auth_required";
 
         m.addAttribute("products", productService.listProducts(u, sortBy, dir));
         m.addAttribute("sortBy", sortBy);
         m.addAttribute("dir", dir);
         m.addAttribute("user", u);
+
+        // Строка с передачей данных для графика УДАЛЕНА
         return "seller/products";
     }
 
     // --- форма создания / редактирования товара ---
     @GetMapping("/new")
     public String showNew(HttpSession s, Model m) {
-        if (me(s) == null) return "redirect:/login?error=auth_required"; // ИСПРАВЛЕНО
+        if (me(s) == null) return "redirect:/login?error=auth_required";
         m.addAttribute("productDto", new ProductDto());
         return "seller/product-form";
     }
@@ -48,10 +50,10 @@ public class ProductController {
     @GetMapping("/{id}/edit")
     public String showEdit(@PathVariable Long id, HttpSession s, Model m) {
         User u = me(s);
-        if (u == null) return "redirect:/login?error=auth_required"; // ИСПРАВЛЕНО
+        if (u == null) return "redirect:/login?error=auth_required";
         Product p = productService.listProducts(u, "createdAt", "desc")
                 .stream().filter(x -> x.getId().equals(id)).findFirst().orElse(null);
-        if (p == null) return "redirect:/seller/products?error=product_not_found"; // ИСПРАВЛЕНО
+        if (p == null) return "redirect:/seller/products?error=product_not_found";
 
         ProductDto dto = new ProductDto();
         dto.setName(p.getName());
@@ -67,7 +69,7 @@ public class ProductController {
     public String create(@Valid @ModelAttribute("productDto") ProductDto dto, BindingResult br,
                          HttpSession s, Model m) {
         User u = me(s);
-        if (u == null) return "redirect:/login?error=auth_required"; // ИСПРАВЛЕНО
+        if (u == null) return "redirect:/login?error=auth_required";
         if (br.hasErrors()) return "seller/product-form";
         productService.create(u, dto);
         return "redirect:/seller/products";
@@ -77,7 +79,7 @@ public class ProductController {
     public String update(@PathVariable Long id, @Valid @ModelAttribute("productDto") ProductDto dto,
                          BindingResult br, HttpSession s, Model m) {
         User u = me(s);
-        if (u == null) return "redirect:/login?error=auth_required"; // ИСПРАВЛЕНО
+        if (u == null) return "redirect:/login?error=auth_required";
         if (br.hasErrors()) { m.addAttribute("productId", id); return "seller/product-form"; }
         try { productService.update(u, id, dto); }
         catch (Exception e) { m.addAttribute("errorMessage", e.getMessage()); m.addAttribute("productId", id); return "seller/product-form"; }
@@ -87,7 +89,7 @@ public class ProductController {
     @PostMapping("/{id}/delete")
     public String delete(@PathVariable Long id, HttpSession s) {
         User u = me(s);
-        if (u == null) return "redirect:/login?error=auth_required"; // ИСПРАВЛЕНО
+        if (u == null) return "redirect:/login?error=auth_required";
         productService.delete(u, id);
         return "redirect:/seller/products";
     }
@@ -95,7 +97,7 @@ public class ProductController {
     // --- фиксация продажи: "за сколько продался" ---
     @GetMapping("/{id}/sell")
     public String showSell(@PathVariable Long id, HttpSession s, Model m) {
-        if (me(s) == null) return "redirect:/login?error=auth_required"; // ИСПРАВЛЕНО
+        if (me(s) == null) return "redirect:/login?error=auth_required";
         m.addAttribute("saleDto", new SaleDto());
         m.addAttribute("productId", id);
         return "seller/sale-form";
@@ -105,7 +107,7 @@ public class ProductController {
     public String sell(@PathVariable Long id, @Valid @ModelAttribute("saleDto") SaleDto dto,
                        BindingResult br, HttpSession s, Model m) {
         User u = me(s);
-        if (u == null) return "redirect:/login?error=auth_required"; // ИСПРАВЛЕНО
+        if (u == null) return "redirect:/login?error=auth_required";
         if (br.hasErrors()) { m.addAttribute("productId", id); return "seller/sale-form"; }
         try { productService.registerSale(u, id, dto); }
         catch (Exception e) {
@@ -113,6 +115,6 @@ public class ProductController {
             m.addAttribute("productId", id);
             return "seller/sale-form";
         }
-        return "redirect:/seller/products?success=sale_success"; // ИСПРАВЛЕНО
+        return "redirect:/seller/products?success=sale_success";
     }
 }

@@ -103,20 +103,14 @@ public class ProductService {
         productRepository.deleteById(id);
     }
 
-    // --- НОВОЕ: АНАЛИТИКА ДЛЯ ПРОДАВЦА ---
+    // --- АНАЛИТИКА ДЛЯ ПРОДАВЦА ---
 
-    /**
-     * Строит DTO с агрегатами продаж продавца за период.
-     * Если dateFrom/dateTo == null — берём последние 30 дней.
-     */
     @Transactional(readOnly = true)
     public AnalyticsDto buildAnalytics(User seller, LocalDate dateFrom, LocalDate dateTo) {
-        // Дефолтный период — последние 30 дней
         LocalDate today = LocalDate.now();
         if (dateTo == null) dateTo = today;
         if (dateFrom == null) dateFrom = dateTo.minusDays(29);
 
-        // Защита от перепутанных дат
         if (dateFrom.isAfter(dateTo)) {
             LocalDate tmp = dateFrom;
             dateFrom = dateTo;
@@ -126,10 +120,8 @@ public class ProductService {
         LocalDateTime from = dateFrom.atStartOfDay();
         LocalDateTime to = dateTo.atTime(LocalTime.MAX);
 
-        // 1. Все продажи за период
         List<Sale> sales = saleRepository.findAllBySellerIdAndPeriod(seller.getId(), from, to);
 
-        // 2. Сводные метрики
         BigDecimal totalRevenue = BigDecimal.ZERO;
         long totalItemsSold = 0;
         for (Sale s : sales) {
@@ -142,7 +134,6 @@ public class ProductService {
                 ? BigDecimal.ZERO
                 : totalRevenue.divide(BigDecimal.valueOf(totalSalesCount), 2, RoundingMode.HALF_UP);
 
-        // 3. Выручка по дням — заполняем ВСЕ дни периода (даже нулевые)
         Map<LocalDate, BigDecimal> revenueByDate = new TreeMap<>();
         for (LocalDate d = dateFrom; !d.isAfter(dateTo); d = d.plusDays(1)) {
             revenueByDate.put(d, BigDecimal.ZERO);
@@ -156,7 +147,6 @@ public class ProductService {
                 .map(LocalDate::toString).collect(Collectors.toList());
         List<BigDecimal> revenueByDay = new ArrayList<>(revenueByDate.values());
 
-        // 4. Продажи по товарам (кол-во)
         List<Object[]> itemsRows = saleRepository.findItemsSoldByProduct(seller.getId(), from, to);
         List<String> productNames = new ArrayList<>();
         List<Long> itemsSoldByProduct = new ArrayList<>();
@@ -165,7 +155,6 @@ public class ProductService {
             itemsSoldByProduct.add(((Number) row[1]).longValue());
         }
 
-        // 5. Топ-5 товаров по выручке
         List<Object[]> topRows = saleRepository.findTopProductsByRevenue(seller.getId(), from, to);
         List<String> topProductNames = new ArrayList<>();
         List<BigDecimal> topProductRevenue = new ArrayList<>();
@@ -178,7 +167,7 @@ public class ProductService {
 
         return new AnalyticsDto(
                 totalRevenue,
-                totalRevenue, // totalProfit = выручка (себестоимости нет)
+                totalRevenue,
                 totalSalesCount,
                 totalItemsSold,
                 averageCheck,

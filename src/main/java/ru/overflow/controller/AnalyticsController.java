@@ -34,7 +34,7 @@ public class AnalyticsController {
             HttpSession session, Model model) {
 
         User u = me(session);
-        if (u == null) return "redirect:/login?error=Сначала войдите";
+        if (u == null) return "redirect:/login?error=auth_required";
 
         // Дефолт: последние 30 дней
         LocalDate today = LocalDate.now();
