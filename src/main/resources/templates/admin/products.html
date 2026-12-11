@@ -12,13 +12,15 @@
 </head>
 <body>
 
-<!-- Навигация -->
-<nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
+<!-- Навигация (жестко задаем цвет фона через style, чтобы наверняка) -->
+<nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #17365D;">
     <div class="container">
         <a class="navbar-brand d-flex align-items-center gap-2" th:href="@{/}">
             <img th:src="@{/StockMaster_Web_logo.png}" alt="Logo" width="40" height="40">
             StockMaster Web
         </a>
+        
+        <!-- Кнопки в шапке -->
         <div class="d-flex align-items-center gap-3">
             <span class="text-white fw-bold d-none d-md-inline" th:text="${user.fullName}">Имя пользователя</span>
             <a th:href="@{/seller/analytics}" class="btn btn-outline-light btn-sm">📊 Аналитика</a>
@@ -30,7 +32,7 @@
 
 <div class="container mt-4 mb-5">
     
-    <!-- Алерты об успехе и ошибках -->
+    <!-- Алерты -->
     <div th:if="${param.success == 'sale_success'}" class="alert alert-success">
         Продажа успешно зафиксирована! Остаток товара обновлен.
     </div>
@@ -42,9 +44,11 @@
 
     <!-- Таблица товаров -->
     <div class="card dashboard-card p-4">
+        
+        <!-- Заголовок и кнопка добавления -->
         <div class="d-flex justify-content-between align-items-center mb-4">
-            <h3 class="fw-bold mb-0 dashboard-title">Мои товары</h3>
-            <a th:href="@{/seller/products/new}" class="btn btn-add">+ Добавить товар</a>
+            <h3 class="fw-bold mb-0 dashboard-title" style="color: #17365D;">Мои товары</h3>
+            <a th:href="@{/seller/products/new}" class="btn btn-add" style="background-color: #17365D; color: white;">+ Добавить товар</a>
         </div>
 
         <div class="table-responsive">
@@ -59,11 +63,9 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <!-- Если список пуст -->
                     <tr th:if="${#lists.isEmpty(products)}">
                         <td colspan="5" class="text-center text-muted py-4">У вас пока нет товаров. Добавьте первый!</td>
                     </tr>
-                    <!-- Цикл по товарам -->
                     <tr th:each="p : ${products}">
                         <td th:text="${p.id}">1</td>
                         <td>
@@ -72,18 +74,15 @@
                         </td>
                         <td th:text="${p.listPrice != null ? p.listPrice : '—'}">0.00</td>
                         <td>
-                            <!-- Зеленый бейдж, если есть остаток, красный — если нет -->
                             <span class="badge" 
                                   th:classappend="${p.quantity > 0 ? 'bg-success' : 'bg-danger'}"
                                   th:text="${p.quantity}">0</span>
                         </td>
                         <td class="text-end">
-                            <a th:href="@{/seller/products/{id}/sell(id=${p.id})}" class="btn btn-sm btn-outline-success action-btn">Продать</a>
-                            <a th:href="@{/seller/products/{id}/edit(id=${p.id})}" class="btn btn-sm btn-outline-primary action-btn">Изменить</a>
-                            
-                            <!-- Форма для удаления -->
+                            <a th:href="@{/seller/products/{id}/sell(id=${p.id})}" class="btn btn-sm btn-outline-success">Продать</a>
+                            <a th:href="@{/seller/products/{id}/edit(id=${p.id})}" class="btn btn-sm btn-outline-primary">Изменить</a>
                             <form th:action="@{/seller/products/{id}/delete(id=${p.id})}" method="post" class="d-inline" onsubmit="return confirm('Удалить этот товар?');">
-                                <button type="submit" class="btn btn-sm btn-outline-danger action-btn">Удалить</button>
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Удалить</button>
                             </form>
                         </td>
                     </tr>
@@ -93,8 +92,6 @@
     </div>
 </div>
 
-<!-- Bootstrap JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
 </body>
 </html>

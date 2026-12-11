@@ -1,15 +1,14 @@
-/* Общие стили */
 body {
     font-family: 'Segoe UI', Arial, sans-serif;
     background-color: #f1f5f9;
 }
 
-/* Шапка */
+/* Стили для синей шапки */
 .navbar-custom {
-    background-color: #17365D;
+    background-color: #17365D !important;
 }
 
-/* Карточки дашборда */
+/* Карточки */
 .dashboard-card {
     border-radius: 16px;
     box-shadow: 0 5px 20px rgba(15, 23, 42, 0.05);
@@ -23,10 +22,11 @@ body {
     font-weight: 700;
 }
 
-/* Таблица */
+/* Таблица (для страницы товаров) */
 .table-custom {
     border-radius: 8px;
     overflow: hidden;
+    margin-bottom: 0;
 }
 
 .table-custom th {
@@ -42,22 +42,41 @@ body {
     padding: 12px;
 }
 
-/* Кнопки в таблице */
-.action-btn {
-    padding: 0.25rem 0.5rem;
-    font-size: 0.875rem;
+.btn-sm {
     border-radius: 6px;
 }
 
-/* Кастомная кнопка "Добавить" */
-.btn-add {
-    background-color: #17365D;
-    color: white;
-    border: none;
+/* Стили для кнопок на главной */
+.hub-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px 30px;
+    font-size: 16px;
     font-weight: 600;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: 0.2s;
 }
 
-.btn-add:hover {
+.hub-btn-primary {
+    background-color: #17365D;
+    color: white;
+}
+
+.hub-btn-primary:hover {
     background-color: #1d4ed8;
+    color: white;
+}
+
+.hub-btn-outline {
+    background-color: transparent;
+    color: #17365D;
+    border: 2px solid #17365D;
+}
+
+.hub-btn-outline:hover {
+    background-color: #17365D;
     color: white;
 }
