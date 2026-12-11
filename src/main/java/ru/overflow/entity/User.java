@@ -20,7 +20,6 @@ public class User {
     @Column(nullable = false)
     private String fullName;
 
-
     @Column(nullable = false)
     private String company;
 
@@ -29,6 +28,10 @@ public class User {
 
     @Column(nullable = false)
     private String password;
+
+    // НОВОЕ: флаг администратора
+    @Column(nullable = false)
+    private boolean isAdmin = false;
 
     private LocalDateTime createdAt = LocalDateTime.now();
 }

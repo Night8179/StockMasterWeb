@@ -18,7 +18,6 @@ public class AuthController {
 
     private final UserService userService;
 
-    // --- РЕГИСТРАЦИЯ (ваш старый код) ---
     @GetMapping("/register")
     public String showRegisterPage(Model model) {
         model.addAttribute("registrationDto", new RegistrationDto());
@@ -29,7 +28,6 @@ public class AuthController {
     public String registerUser(@Valid @ModelAttribute("registrationDto") RegistrationDto dto,
                                BindingResult bindingResult, Model model) {
         if (bindingResult.hasErrors()) return "register";
-
         try {
             userService.registerUser(dto);
         } catch (Exception e) {
@@ -39,14 +37,15 @@ public class AuthController {
         return "redirect:/login?success";
     }
 
-    // --- АВТОРИЗАЦИЯ (НОВОЕ) ---
     @GetMapping("/login")
     public String showLoginPage(@RequestParam(required = false) String success,
                                 @RequestParam(required = false) String error,
+                                @RequestParam(required = false) String logout,
                                 Model model) {
         model.addAttribute("loginDto", new LoginDto());
         if (success != null) model.addAttribute("successMessage", "Регистрация успешна! Войдите.");
         if (error != null) model.addAttribute("errorMessage", error);
+        if (logout != null) model.addAttribute("successMessage", "Вы вышли из системы.");
         return "login";
     }
 
@@ -58,11 +57,13 @@ public class AuthController {
         if (bindingResult.hasErrors()) return "login";
 
         try {
-            // Пытаемся войти через сервис
             User user = userService.login(dto.getUsername(), dto.getPassword());
-
-            // Если успешно — кладем пользователя в сессию
             session.setAttribute("currentUser", user);
+
+            // НОВОЕ: если админ — сразу в админ-панель
+            if (user.isAdmin()) {
+                return "redirect:/admin/dashboard";
+            }
             return "redirect:/profile";
         } catch (Exception e) {
             model.addAttribute("errorMessage", e.getMessage());
@@ -72,7 +73,7 @@ public class AuthController {
 
     @GetMapping("/logout")
     public String logout(HttpSession session) {
-        session.invalidate(); // Очищаем сессию
+        session.invalidate();
         return "redirect:/login?logout";
     }
 }

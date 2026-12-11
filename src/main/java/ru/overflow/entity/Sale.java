@@ -16,18 +16,19 @@ public class Sale {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    // ИЗМЕНЕНО: EAGER вместо LAZY
+    @ManyToOne(fetch = FetchType.EAGER, optional = false)
     @JoinColumn(name = "product_id", nullable = false)
     private Product product;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    // ИЗМЕНЕНО: EAGER вместо LAZY
+    @ManyToOne(fetch = FetchType.EAGER, optional = false)
     @JoinColumn(name = "seller_id", nullable = false)
     private User seller;
 
     @Column(nullable = false)
     private Integer quantity = 1;
 
-    // за сколько реально продан (за единицу или за всю партию — решаем: за единицу)
     @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal soldPrice;
 

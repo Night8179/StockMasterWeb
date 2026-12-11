@@ -48,7 +48,7 @@ public class ProductService {
     public void delete(User seller, Long id) {
         Product p = productRepository.findByIdAndSellerId(id, seller.getId())
                 .orElseThrow(() -> new IllegalArgumentException("Товар не найден"));
-        productRepository.delete(p); // sales удалятся каскадно (настройте @OnDelete / cascade)
+        productRepository.delete(p);
     }
 
     // --- ПРОДАЖИ ---
@@ -77,6 +77,23 @@ public class ProductService {
     @Transactional(readOnly = true)
     public List<Sale> listSales(User seller, String sortBy, String dir) {
         return saleRepository.findAllBySellerId(seller.getId(), buildSort(sortBy, dir));
+    }
+
+    // --- НОВОЕ: методы для админки ---
+
+    @Transactional(readOnly = true)
+    public List<Product> listAllProducts() {
+        return productRepository.findAll(Sort.by(Sort.Direction.DESC, "createdAt"));
+    }
+
+    @Transactional(readOnly = true)
+    public List<Sale> listAllSales() {
+        return saleRepository.findAll(Sort.by(Sort.Direction.DESC, "soldAt"));
+    }
+
+    @Transactional
+    public void deleteProductById(Long id) {
+        productRepository.deleteById(id);
     }
 
     // --- helpers ---
