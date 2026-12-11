@@ -51,7 +51,7 @@
                                 <td th:text="${s.seller.fullName}">Иванов</td>
                                 <td th:text="${s.quantity}">1</td>
                                 <!-- Считаем сумму: цена * количество -->
-                                <td class="fw-bold text-success" th:text="${s.soldPrice.multiply(T(java.math.BigDecimal).valueOf(s.quantity))} + ' ₽'">100 ₽</td>
+                                <td class="fw-bold text-success" th:text="${s.total} + ' ₽'">100 ₽</td>
                             </tr>
                         </tbody>
                     </table>

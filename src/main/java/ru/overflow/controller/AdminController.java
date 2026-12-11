@@ -40,7 +40,7 @@ public class AdminController {
         List<Sale> sales = saleRepository.findAll();
 
         BigDecimal totalRevenue = sales.stream()
-                .map(s -> s.getSoldPrice().multiply(BigDecimal.valueOf(s.getQuantity())))
+                .map(s -> s.getTotal())
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
 
         model.addAttribute("userCount", users.size());
