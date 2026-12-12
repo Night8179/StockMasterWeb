@@ -1,0 +1,4 @@
+*
+!target/
+target/*
+!target/stock-overflow-*.jar
