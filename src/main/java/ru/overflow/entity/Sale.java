@@ -36,4 +36,8 @@ public class Sale {
     private LocalDateTime soldAt = LocalDateTime.now();
 
     private String comment;
+
+    public BigDecimal getTotal() {
+        return soldPrice.multiply(BigDecimal.valueOf(quantity));
+    }
 }
