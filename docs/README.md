@@ -22,7 +22,7 @@
 * ЛР №4 — [иерархическая структура работ](Иерархия.docx).
 * ЛР №5 — [оценка трудоёмкости PERT](PERT%20StockMaster%20Web.docx).
 * ЛР №6 — [календарный план Microsoft Project](StockMaster%20Web.mpp) и [таблица Ганта](Диаграмма%20Ганта.xlsx).
-* ЛР №7 — матрица ответственности RACI. 
+* ЛР №7 — [матрица ответственности RACI](RACI%20StockMaster%20Web.xlsx).
 
 ### ЛР №8–9. Риски и контроль трудозатрат
 
@@ -40,4 +40,3 @@
 ---
 
 Для просмотра истории интеграции веток доступен [GitHub Network](https://github.com/Night8179/StockMasterWeb/network).
-
