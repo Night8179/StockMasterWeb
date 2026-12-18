@@ -1,0 +1,38 @@
+\set ON_ERROR_STOP on
+\encoding UTF8
+BEGIN;
+LOCK TABLE users, products, sales IN SHARE ROW EXCLUSIVE MODE;
+SELECT NOT EXISTS (SELECT 1 FROM users WHERE username = 'analytics_demo') AS seed_needed \gset
+\if :seed_needed
+INSERT INTO users (full_name,company,username,password,is_admin) VALUES ('Демо Аналитика','Учебный склад','analytics_demo','AnalyticsLocal21',FALSE);
+INSERT INTO products (name,list_price,quantity,seller_id) SELECT 'Клавиатура Pro',4200,88,id FROM users WHERE username='analytics_demo';
+INSERT INTO products (name,list_price,quantity,seller_id) SELECT 'Мышь Air',2500,85,id FROM users WHERE username='analytics_demo';
+INSERT INTO products (name,list_price,quantity,seller_id) SELECT 'Монитор View',18900,94,id FROM users WHERE username='analytics_demo';
+INSERT INTO products (name,list_price,quantity,seller_id) SELECT 'USB-хаб Link',1900,86,id FROM users WHERE username='analytics_demo';
+INSERT INTO products (name,list_price,quantity,seller_id) SELECT 'Веб-камера Vision',5200,91,id FROM users WHERE username='analytics_demo';
+INSERT INTO sales (product_id,seller_id,quantity,sold_price,sold_at,comment) SELECT p.id,p.seller_id,2,4200,TIMESTAMP '2026-12-01 09:00:00','Демонстрационные данные' FROM products p JOIN users u ON u.id=p.seller_id WHERE u.username='analytics_demo' AND p.name='Клавиатура Pro';
+INSERT INTO sales (product_id,seller_id,quantity,sold_price,sold_at,comment) SELECT p.id,p.seller_id,4,2500,TIMESTAMP '2026-12-01 12:00:00','Демонстрационные данные' FROM products p JOIN users u ON u.id=p.seller_id WHERE u.username='analytics_demo' AND p.name='Мышь Air';
+INSERT INTO sales (product_id,seller_id,quantity,sold_price,sold_at,comment) SELECT p.id,p.seller_id,1,18900,TIMESTAMP '2026-12-01 15:00:00','Демонстрационные данные' FROM products p JOIN users u ON u.id=p.seller_id WHERE u.username='analytics_demo' AND p.name='Монитор View';
+INSERT INTO sales (product_id,seller_id,quantity,sold_price,sold_at,comment) SELECT p.id,p.seller_id,3,1900,TIMESTAMP '2026-12-02 09:00:00','Демонстрационные данные' FROM products p JOIN users u ON u.id=p.seller_id WHERE u.username='analytics_demo' AND p.name='USB-хаб Link';
+INSERT INTO sales (product_id,seller_id,quantity,sold_price,sold_at,comment) SELECT p.id,p.seller_id,2,5200,TIMESTAMP '2026-12-02 12:00:00','Демонстрационные данные' FROM products p JOIN users u ON u.id=p.seller_id WHERE u.username='analytics_demo' AND p.name='Веб-камера Vision';
+INSERT INTO sales (product_id,seller_id,quantity,sold_price,sold_at,comment) SELECT p.id,p.seller_id,1,4200,TIMESTAMP '2026-12-02 15:00:00','Демонстрационные данные' FROM products p JOIN users u ON u.id=p.seller_id WHERE u.username='analytics_demo' AND p.name='Клавиатура Pro';
+INSERT INTO sales (product_id,seller_id,quantity,sold_price,sold_at,comment) SELECT p.id,p.seller_id,3,2500,TIMESTAMP '2026-12-03 09:00:00','Демонстрационные данные' FROM products p JOIN users u ON u.id=p.seller_id WHERE u.username='analytics_demo' AND p.name='Мышь Air';
+INSERT INTO sales (product_id,seller_id,quantity,sold_price,sold_at,comment) SELECT p.id,p.seller_id,2,18900,TIMESTAMP '2026-12-03 12:00:00','Демонстрационные данные' FROM products p JOIN users u ON u.id=p.seller_id WHERE u.username='analytics_demo' AND p.name='Монитор View';
+INSERT INTO sales (product_id,seller_id,quantity,sold_price,sold_at,comment) SELECT p.id,p.seller_id,4,1900,TIMESTAMP '2026-12-03 15:00:00','Демонстрационные данные' FROM products p JOIN users u ON u.id=p.seller_id WHERE u.username='analytics_demo' AND p.name='USB-хаб Link';
+INSERT INTO sales (product_id,seller_id,quantity,sold_price,sold_at,comment) SELECT p.id,p.seller_id,1,5200,TIMESTAMP '2026-12-06 09:00:00','Демонстрационные данные' FROM products p JOIN users u ON u.id=p.seller_id WHERE u.username='analytics_demo' AND p.name='Веб-камера Vision';
+INSERT INTO sales (product_id,seller_id,quantity,sold_price,sold_at,comment) SELECT p.id,p.seller_id,3,4200,TIMESTAMP '2026-12-06 12:00:00','Демонстрационные данные' FROM products p JOIN users u ON u.id=p.seller_id WHERE u.username='analytics_demo' AND p.name='Клавиатура Pro';
+INSERT INTO sales (product_id,seller_id,quantity,sold_price,sold_at,comment) SELECT p.id,p.seller_id,2,2500,TIMESTAMP '2026-12-06 15:00:00','Демонстрационные данные' FROM products p JOIN users u ON u.id=p.seller_id WHERE u.username='analytics_demo' AND p.name='Мышь Air';
+INSERT INTO sales (product_id,seller_id,quantity,sold_price,sold_at,comment) SELECT p.id,p.seller_id,1,18900,TIMESTAMP '2026-12-07 09:00:00','Демонстрационные данные' FROM products p JOIN users u ON u.id=p.seller_id WHERE u.username='analytics_demo' AND p.name='Монитор View';
+INSERT INTO sales (product_id,seller_id,quantity,sold_price,sold_at,comment) SELECT p.id,p.seller_id,3,5200,TIMESTAMP '2026-12-07 12:00:00','Демонстрационные данные' FROM products p JOIN users u ON u.id=p.seller_id WHERE u.username='analytics_demo' AND p.name='Веб-камера Vision';
+INSERT INTO sales (product_id,seller_id,quantity,sold_price,sold_at,comment) SELECT p.id,p.seller_id,2,1900,TIMESTAMP '2026-12-07 15:00:00','Демонстрационные данные' FROM products p JOIN users u ON u.id=p.seller_id WHERE u.username='analytics_demo' AND p.name='USB-хаб Link';
+INSERT INTO sales (product_id,seller_id,quantity,sold_price,sold_at,comment) SELECT p.id,p.seller_id,4,4200,TIMESTAMP '2026-12-08 09:00:00','Демонстрационные данные' FROM products p JOIN users u ON u.id=p.seller_id WHERE u.username='analytics_demo' AND p.name='Клавиатура Pro';
+INSERT INTO sales (product_id,seller_id,quantity,sold_price,sold_at,comment) SELECT p.id,p.seller_id,1,18900,TIMESTAMP '2026-12-08 12:00:00','Демонстрационные данные' FROM products p JOIN users u ON u.id=p.seller_id WHERE u.username='analytics_demo' AND p.name='Монитор View';
+INSERT INTO sales (product_id,seller_id,quantity,sold_price,sold_at,comment) SELECT p.id,p.seller_id,2,2500,TIMESTAMP '2026-12-08 15:00:00','Демонстрационные данные' FROM products p JOIN users u ON u.id=p.seller_id WHERE u.username='analytics_demo' AND p.name='Мышь Air';
+INSERT INTO sales (product_id,seller_id,quantity,sold_price,sold_at,comment) SELECT p.id,p.seller_id,2,5200,TIMESTAMP '2026-12-09 09:00:00','Демонстрационные данные' FROM products p JOIN users u ON u.id=p.seller_id WHERE u.username='analytics_demo' AND p.name='Веб-камера Vision';
+INSERT INTO sales (product_id,seller_id,quantity,sold_price,sold_at,comment) SELECT p.id,p.seller_id,5,1900,TIMESTAMP '2026-12-09 12:00:00','Демонстрационные данные' FROM products p JOIN users u ON u.id=p.seller_id WHERE u.username='analytics_demo' AND p.name='USB-хаб Link';
+INSERT INTO sales (product_id,seller_id,quantity,sold_price,sold_at,comment) SELECT p.id,p.seller_id,1,18900,TIMESTAMP '2026-12-09 15:00:00','Демонстрационные данные' FROM products p JOIN users u ON u.id=p.seller_id WHERE u.username='analytics_demo' AND p.name='Монитор View';
+INSERT INTO sales (product_id,seller_id,quantity,sold_price,sold_at,comment) SELECT p.id,p.seller_id,2,4200,TIMESTAMP '2026-12-10 09:00:00','Демонстрационные данные' FROM products p JOIN users u ON u.id=p.seller_id WHERE u.username='analytics_demo' AND p.name='Клавиатура Pro';
+INSERT INTO sales (product_id,seller_id,quantity,sold_price,sold_at,comment) SELECT p.id,p.seller_id,4,2500,TIMESTAMP '2026-12-10 12:00:00','Демонстрационные данные' FROM products p JOIN users u ON u.id=p.seller_id WHERE u.username='analytics_demo' AND p.name='Мышь Air';
+INSERT INTO sales (product_id,seller_id,quantity,sold_price,sold_at,comment) SELECT p.id,p.seller_id,1,5200,TIMESTAMP '2026-12-10 15:00:00','Демонстрационные данные' FROM products p JOIN users u ON u.id=p.seller_id WHERE u.username='analytics_demo' AND p.name='Веб-камера Vision';
+\endif
+COMMIT;

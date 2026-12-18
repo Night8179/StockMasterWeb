@@ -53,43 +53,43 @@ WHERE u.username = 'seller2'
 -- Продажи
 -- =========================================================
 INSERT INTO sales (product_id, seller_id, quantity, sold_price, sold_at, comment)
-SELECT p.id, u.id, 1, 58990.00, DATEADD('DAY', -9, CURRENT_TIMESTAMP), 'Скидка 1000'
+SELECT p.id, u.id, 1, 58990.00, (CURRENT_TIMESTAMP - INTERVAL '9' DAY), 'Скидка 1000'
 FROM products p, users u
 WHERE p.name = 'Ноутбук Lenovo IdeaPad' AND u.username = 'seller1'
   AND NOT EXISTS (SELECT 1 FROM sales WHERE comment = 'Скидка 1000');
 
 INSERT INTO sales (product_id, seller_id, quantity, sold_price, sold_at, comment)
-SELECT p.id, u.id, 2, 7990.00, DATEADD('DAY', -7, CURRENT_TIMESTAMP), 'Опт мышь'
+SELECT p.id, u.id, 2, 7990.00, (CURRENT_TIMESTAMP - INTERVAL '7' DAY), 'Опт мышь'
 FROM products p, users u
 WHERE p.name = 'Мышь Logitech MX Master 3' AND u.username = 'seller1'
   AND NOT EXISTS (SELECT 1 FROM sales WHERE comment = 'Опт мышь');
 
 INSERT INTO sales (product_id, seller_id, quantity, sold_price, sold_at, comment)
-SELECT p.id, u.id, 1, 10500.00, DATEADD('DAY', -5, CURRENT_TIMESTAMP), 'Подарок'
+SELECT p.id, u.id, 1, 10500.00, (CURRENT_TIMESTAMP - INTERVAL '5' DAY), 'Подарок'
 FROM products p, users u
 WHERE p.name = 'Клавиатура Keychron K2' AND u.username = 'seller1'
   AND NOT EXISTS (SELECT 1 FROM sales WHERE comment = 'Подарок');
 
 INSERT INTO sales (product_id, seller_id, quantity, sold_price, sold_at, comment)
-SELECT p.id, u.id, 3, 7500.00, DATEADD('DAY', -3, CURRENT_TIMESTAMP), 'Опт клава'
+SELECT p.id, u.id, 3, 7500.00, (CURRENT_TIMESTAMP - INTERVAL '3' DAY), 'Опт клава'
 FROM products p, users u
 WHERE p.name = 'Мышь Logitech MX Master 3' AND u.username = 'seller1'
   AND NOT EXISTS (SELECT 1 FROM sales WHERE comment = 'Опт клава');
 
 INSERT INTO sales (product_id, seller_id, quantity, sold_price, sold_at, comment)
-SELECT p.id, u.id, 1, 57000.00, DATEADD('DAY', -1, CURRENT_TIMESTAMP), 'Срочная'
+SELECT p.id, u.id, 1, 57000.00, (CURRENT_TIMESTAMP - INTERVAL '1' DAY), 'Срочная'
 FROM products p, users u
 WHERE p.name = 'Ноутбук Lenovo IdeaPad' AND u.username = 'seller1'
   AND NOT EXISTS (SELECT 1 FROM sales WHERE comment = 'Срочная');
 
 INSERT INTO sales (product_id, seller_id, quantity, sold_price, sold_at, comment)
-SELECT p.id, u.id, 1, 44990.00, DATEADD('DAY', -4, CURRENT_TIMESTAMP), 'Монитор скидка'
+SELECT p.id, u.id, 1, 44990.00, (CURRENT_TIMESTAMP - INTERVAL '4' DAY), 'Монитор скидка'
 FROM products p, users u
 WHERE p.name = 'Монитор Dell U2723QE' AND u.username = 'seller2'
   AND NOT EXISTS (SELECT 1 FROM sales WHERE comment = 'Монитор скидка');
 
 INSERT INTO sales (product_id, seller_id, quantity, sold_price, sold_at, comment)
-SELECT p.id, u.id, 2, 28990.00, DATEADD('DAY', -2, CURRENT_TIMESTAMP), 'Акция'
+SELECT p.id, u.id, 2, 28990.00, (CURRENT_TIMESTAMP - INTERVAL '2' DAY), 'Акция'
 FROM products p, users u
 WHERE p.name = 'Наушники Sony WH-1000XM5' AND u.username = 'seller2'
   AND NOT EXISTS (SELECT 1 FROM sales WHERE comment = 'Акция');
